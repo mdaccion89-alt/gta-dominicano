@@ -1,8 +1,9 @@
-[gd_scene load_steps=13 format=3 uid="uid://be5v7m8k9n7p2"]
+[gd_scene load_steps=14 format=3 uid="uid://be5v7m8k9n7p2"]
 
 [ext_resource type="PackedScene" uid="uid://c3m7v5f2k7e1n" path="res://player.tscn" id="1_player"]
 [ext_resource type="PackedScene" uid="uid://dg3y2k5m8n7p1" path="res://car.tscn" id="2_car"]
 [ext_resource type="PackedScene" uid="uid://bv4j3k5m8n7p1" path="res://hud.tscn" id="3_hud"]
+[ext_resource type="PackedScene" path="res://touch_controls.tscn" id="4_touch"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_1"]
 sky_top_color = Color(0.384314, 0.454902, 0.54902, 1)
@@ -112,3 +113,5 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0.5, 10)
 
 [node name="HUD" parent="." instance=ExtResource("3_hud")]
+
+[node name="TouchControls" parent="." instance=ExtResource("4_touch")]

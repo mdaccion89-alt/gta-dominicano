@@ -4,3 +4,6 @@
 
 # Runtime logs and shader cache
 user_data/
+
+# Build outputs
+build/
