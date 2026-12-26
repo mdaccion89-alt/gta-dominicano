@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   build-android:
@@ -89,9 +89,13 @@ jobs:
           mkdir -p build
           "$HOME/godot-4.8/godot" --headless --path . --export-debug "Android" build/gta-dominicano.apk
 
-      - name: Upload APK artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: gta-dominicano-apk
-          path: build/gta-dominicano.apk
-          if-no-files-found: error
+      - name: Upload APK to GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="apk-build-${{ github.run_number }}"
+          gh release create "$TAG" build/gta-dominicano.apk \
+            --title "GTA Dominicano APK (build ${{ github.run_number }})" \
+            --notes "APK debug compilado automáticamente desde el commit ${{ github.sha }}." \
+            --prerelease
+          echo "APK publicado en: https://github.com/${{ github.repository }}/releases/download/$TAG/gta-dominicano.apk" >> "$GITHUB_STEP_SUMMARY"
